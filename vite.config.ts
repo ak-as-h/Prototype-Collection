@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { loadPrototypesFromSheet } from "./server/sheets.ts";
+import { loadPrototypesFromSheet } from "./api/prototypes.ts";
 
 function prototypesApiPlugin(): Plugin {
   return {
