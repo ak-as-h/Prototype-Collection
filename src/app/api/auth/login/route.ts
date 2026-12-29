@@ -5,8 +5,7 @@ import {
   isLocalAdminConfigured,
   verifyLocalCredentials,
 } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured, getSafeErrorMessage } from "@/lib/utils";
+import { getSafeErrorMessage } from "@/lib/utils";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address"),
@@ -26,41 +25,11 @@ export async function POST(req: Request) {
 
     const { email, password } = parsed.data;
 
-    if (isSupabaseConfigured()) {
-      const supabase = await createSupabaseServerClient();
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-      if (error || !data.user) {
-        return NextResponse.json(
-          { error: error?.message || "Invalid email or password." },
-          { status: 401 }
-        );
-      }
-      if (data.user.app_metadata?.role !== "admin") {
-        await supabase.auth.signOut();
-        return NextResponse.json(
-          { error: "This account does not have administrator privileges." },
-          { status: 403 }
-        );
-      }
-      return NextResponse.json({
-        user: {
-          id: data.user.id,
-          email: data.user.email,
-          role: "admin",
-          authMode: "supabase",
-        },
-      });
-    }
-
-    // Local preview mode (uses ADMIN_EMAIL / ADMIN_PASSWORD env vars)
     if (!isLocalAdminConfigured()) {
       return NextResponse.json(
         {
           error:
-            "Administrator authentication is not configured yet. Configure Supabase Auth (recommended) or set ADMIN_EMAIL and ADMIN_PASSWORD in .env.local.",
+            "Administrator authentication is not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD in .env.local.",
         },
         { status: 503 }
       );

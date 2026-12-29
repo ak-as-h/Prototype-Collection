@@ -278,9 +278,9 @@ export function AdminDashboard({ initialUser }: { initialUser: AdminUser }) {
           <div className="flex items-center gap-4">
             <ReachUsLogo href="/admin" subtitle="Admin Panel" size="sm" />
             {data ? (
-              <Badge variant={data.backend === "supabase" ? "emerald" : "amber"} className="hidden sm:inline-flex">
+              <Badge variant="outline" className="hidden sm:inline-flex">
                 <Database className="h-3 w-3" />
-                {data.backend === "supabase" ? "Supabase Connected" : "Local Store Mode"}
+                Google Sheets + Local Store
               </Badge>
             ) : null}
           </div>
@@ -641,8 +641,8 @@ export function AdminDashboard({ initialUser }: { initialUser: AdminUser }) {
                 <CardContent className="grid gap-3 sm:grid-cols-2 max-w-2xl text-xs">
                   <StatusRow
                     label="Storage Backend"
-                    value={data.backend === "supabase" ? "Supabase Postgres + Storage" : "Local JSON Store (.data/)"}
-                    ok={data.backend === "supabase"}
+                    value="Google Sheets + Local JSON Store (.data/)"
+                    ok={true}
                   />
                   <StatusRow
                     label="Google Service Account"
@@ -660,8 +660,8 @@ export function AdminDashboard({ initialUser }: { initialUser: AdminUser }) {
                   />
                   <StatusRow
                     label="Admin Authentication"
-                    value={data.user.authMode === "supabase" ? "Supabase Auth (app_metadata role)" : "Local Environment Session"}
-                    ok={data.user.authMode === "supabase"}
+                    value="Environment-based Session Cookie"
+                    ok={true}
                   />
                 </CardContent>
               </Card>

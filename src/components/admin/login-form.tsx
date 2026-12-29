@@ -9,13 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export function AdminLoginForm({
-  authMode,
-  configured,
-}: {
-  authMode: "supabase" | "local";
-  configured: boolean;
-}) {
+export function AdminLoginForm({ configured }: { configured: boolean }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -71,12 +65,9 @@ export function AdminLoginForm({
                 <div>
                   <p className="font-semibold">Authentication setup required</p>
                   <p className="mt-1">
-                    Configure <code className="rounded bg-amber-100 px-1">NEXT_PUBLIC_SUPABASE_URL</code>,{" "}
-                    <code className="rounded bg-amber-100 px-1">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, and{" "}
-                    <code className="rounded bg-amber-100 px-1">SUPABASE_SERVICE_ROLE_KEY</code> for Supabase Auth, or set{" "}
-                    <code className="rounded bg-amber-100 px-1">ADMIN_EMAIL</code> and{" "}
+                    Set <code className="rounded bg-amber-100 px-1">ADMIN_EMAIL</code> and{" "}
                     <code className="rounded bg-amber-100 px-1">ADMIN_PASSWORD</code> in{" "}
-                    <code className="rounded bg-amber-100 px-1">.env.local</code> for local access.
+                    <code className="rounded bg-amber-100 px-1">.env.local</code> to enable sign in.
                   </p>
                 </div>
               </div>
@@ -138,10 +129,7 @@ export function AdminLoginForm({
 
           <div className="flex items-center justify-center gap-1.5 pt-2 text-[11px] text-slate-500">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-            Auth Mode:{" "}
-            <span className="font-medium text-slate-700">
-              {authMode === "supabase" ? "Supabase Auth" : "Local Environment Auth"}
-            </span>
+            Protected by environment-based session authentication
           </div>
         </CardContent>
       </Card>

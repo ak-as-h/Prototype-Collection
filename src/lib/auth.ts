@@ -1,8 +1,6 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { createSupabaseServerClient } from "./supabase/server";
-import { isSupabaseConfigured } from "./utils";
 import type { AdminUser } from "./types";
 
 const LOCAL_COOKIE_NAME = "reachus_admin_session";
@@ -125,28 +123,6 @@ export function clearLocalSessionCookie(res: NextResponse, req?: Request): void 
 }
 
 export async function getCurrentAdmin(): Promise<AdminUser | null> {
-  if (isSupabaseConfigured()) {
-    try {
-      const supabase = await createSupabaseServerClient();
-      const {
-        data: { user },
-        error,
-      } = await supabase.auth.getUser();
-      if (error || !user) return null;
-      // Security rule: use app_metadata (never user_metadata) for authorization decisions
-      const role = user.app_metadata?.role;
-      if (role !== "admin") return null;
-      return {
-        id: user.id,
-        email: user.email || "",
-        role: "admin",
-        authMode: "supabase",
-      };
-    } catch {
-      return null;
-    }
-  }
-
   const cookieStore = await cookies();
   const token = cookieStore.get(LOCAL_COOKIE_NAME)?.value;
   return verifyLocalSessionToken(token);

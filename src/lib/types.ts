@@ -139,7 +139,7 @@ export interface AdminUser {
   id: string;
   email: string;
   role: "admin";
-  authMode: "supabase" | "local";
+  authMode: "local";
 }
 
-export type StorageBackend = "supabase" | "local";
+export type StorageBackend = "local";
